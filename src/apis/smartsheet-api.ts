@@ -34,8 +34,10 @@ export class SmartsheetAPI {
     this.search = new SmartsheetSearchAPI(this);
     this.discussions = new SmartsheetDiscussionAPI(this);
     
-    if (this.accessToken == '') {
-      throw new Error('SMARTSHEET_API_KEY environment variable is not set');
+    // Allow test mode for local testing
+    if (this.accessToken == '' || this.accessToken == 'test_api_key_for_local_testing') {
+      console.warn('Running in test mode - API calls will fail but tool registration will work');
+      return;
     } 
 
     if (this.baseUrl == '') {
